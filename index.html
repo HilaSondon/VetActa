@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetActa - Convertir Planilla</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Login -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <h1>Acceso VetActa</h1>
+      <p>Ingrese sus credenciales para continuar</p>
+      <input id="loginUser" type="text" placeholder="Usuario" autocomplete="username" />
+      <input id="loginPass" type="password" placeholder="Contraseña" autocomplete="current-password" />
+      <button id="btnLogin" class="btn">Entrar</button>
+      <p id="loginError" class="msg" style="color: #d93025; display: none;"></p>
+    </div>
+  </div>
+
+  <div class="card" id="mainCard" style="display: none;">
+    <div class="head">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h1>Convertir Planilla</h1>
+          <p>Selecciona las opciones indicadas, adjunta tu planilla, toca en Generar y listo.</p>
+          <div id="sessionTimer" style="font-size: 14px; color: #666;"></div>
+        </div>
+        <button id="btnLogout" class="btn btn-gray" type="button" style="height: fit-content;">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <span>Tipo de identificación</span>
+        <select id="selTipoId"></select>
+      </div>
+
+      <div class="field">
+        <span>Tipo de animal muestreado</span>
+        <select id="selAnimal"></select>
+      </div>
+
+      <div class="field">
+        <span>Especie</span>
+        <select id="selEspecie"></select>
+      </div>
+
+      <div class="field">
+        <span>Edad</span>
+        <select id="selEdad"></select>
+      </div>
+
+      <div class="field" style="grid-column: 1 / -1;">
+        <span>Adjuntar planilla</span>
+        <input type="file" id="fileInput" accept=".xlsx,.xls" />
+      </div>
+    </div>
+
+    <!-- ✅ Botones lado a lado -->
+    <div class="btn-row">
+      <button class="btn" id="btnGenerar" disabled>GENERAR</button>
+      <button class="btn btn-gray" id="btnLimpiar" type="button">LIMPIAR</button>
+    </div>
+
+    <div class="preview">
+      <div class="preview-head">
+        <h2>Vista previa (SIGATM)</h2>
+        <button class="btn2" id="btnDescargar" disabled>Descargar Excel SIGATM</button>
+      </div>
+
+      <div class="msg" id="msg">Subí un Excel para ver la vista previa.</div>
+
+      <div class="table-wrap">
+        <table id="tblPreview"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- modules -->
+  <script src="js/mappings.js"></script>
+  <script src="js/codes.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/transform.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
